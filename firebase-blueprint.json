@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ISceneCraft user registration profile, selected plan tier, unlimited admin entitlement, and studio edit counter.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's registered studio display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email address (PII restricted to owner and admin)"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Account role; 'admin' grants unlimited tools and admin management"
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["free", "pro", "admin_unlimited"],
+          "description": "Active subscription or unlimited admin tier"
+        },
+        "unlimitedAccess": {
+          "type": "boolean",
+          "description": "True when the account holds unlimited studio access (Admin Unlimited)"
+        },
+        "registrationComplete": {
+          "type": "boolean",
+          "description": "True once profile registration fields have been confirmed"
+        },
+        "editsCount": {
+          "type": "integer",
+          "description": "Cumulative count of exported or AI-processed edits"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "role",
+        "planTier",
+        "unlimitedAccess",
+        "registrationComplete",
+        "editsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative registry of admin UIDs granted unlimited studio access for testing, development, and management.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the admin user"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified email of the admin user"
+        },
+        "label": {
+          "type": "string",
+          "description": "Role label such as Unlimited Admin"
+        },
+        "grantedBy": {
+          "type": "string",
+          "description": "UID or bootstrap email that authorized this admin record"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "label",
+        "grantedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Per-user registration profile and subscription entitlement document isolated to owner or admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Admin authorization registry granting unlimited studio access."
+    }
+  }
+}

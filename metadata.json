@@ -1,0 +1,6 @@
+{
+  "name": "ISceneCraft",
+  "description": "ISceneCraft photo studio: AI scene prompts, backdrop swap, light & clarity fix, watermark removal, water fit, and up to 4K export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

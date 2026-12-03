@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ISceneCraft</string>
+    <string name="studio_tagline">Photo Background Edit Studio</string>
+    <string name="hero_title">ISceneCraft Studio</string>
+    <string name="hero_subtitle">AI scene prompts, light &amp; glare fix, text removal, and 4K export.</string>
+    <string name="action_upload_photo">Upload Photo</string>
+    <string name="action_change_photo">Change Photo</string>
+    <string name="step_1_label">1 Photo</string>
+    <string name="step_2_label">2 Scene</string>
+    <string name="step_3_label">3 Polish</string>
+    <string name="step_4_label">4 Saved</string>
+    <string name="prompt_environment_question">Pick a scene title or type one</string>
+    <string name="prompt_environment_hint">Enter scene title (AI builds prompt)…</string>
+    <string name="action_replace_background">Apply Backdrop</string>
+    <string name="loading_backdrop">Crafting new scene…</string>
+    <string name="prompt_polish_question">Lighting &amp; Filter Finish</string>
+    <string name="loading_suggestions">Analyzing lighting…</string>
+    <string name="prompt_custom_polish_hint">Describe finish or mood…</string>
+    <string name="action_apply_ai_polish">Apply AI Finish</string>
+    <string name="action_export_gallery">Export</string>
+    <string name="action_view_gallery">Open Gallery</string>
+    <string name="action_hold_compare">Compare</string>
+</resources>
